@@ -1,0 +1,12 @@
+DEMO INCOME CERTIFICATE (SAMPLE - NOT A REAL DOCUMENT - FOR TESTING ONLY)
+Office of the Sub-Divisional Magistrate, Demo District
+
+Certificate No: INC-2026-000123
+Name: Demo User
+Annual Income: Rs 84,000
+Issuing Authority: Sub-Divisional Magistrate, Demo Tehsil
+Issue Date: 10/03/2026
+Valid Until: 09/03/2027
+
+Note: This is a completely fake sample document used to demo the JanMitra AI
+OCR pipeline. All values are invented and contain no real personal data.

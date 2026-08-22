@@ -1,0 +1,12 @@
+DEMO CASTE CERTIFICATE (SAMPLE - NOT A REAL DOCUMENT - FOR TESTING ONLY)
+Office of the Tehsildar, Demo Tehsil, Demo District
+
+Certificate No: CST-2026-000456
+Name: Demo User
+Caste: Demo Caste
+Category: OBC
+Issuing Authority: Tehsildar, Demo Tehsil
+Issue Date: 22/06/2025
+
+Note: This is a completely fake sample document used to demo the JanMitra AI
+OCR pipeline. All values are invented and contain no real personal data.

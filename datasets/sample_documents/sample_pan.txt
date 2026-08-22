@@ -1,0 +1,11 @@
+DEMO PAN CARD (SAMPLE - NOT A REAL DOCUMENT - FOR TESTING ONLY)
+Income Tax Department
+Government of India
+
+Name: Demo User
+Father's Name: Demo Parent
+Date of Birth: 15/08/1992
+PAN: ABCDE1234F
+
+Note: This is a completely fake sample document used to demo the JanMitra AI
+OCR pipeline. The PAN above follows the format but is not a real number.

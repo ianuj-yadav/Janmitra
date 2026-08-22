@@ -1,0 +1,21 @@
+# JanMitra AI engine — required dependencies (Python 3.12)
+numpy>=1.26
+pydantic-settings>=2.0
+
+# --- Optional providers / enhancements (uncomment what you need) ---------
+# LLM providers:
+# google-generativeai
+# openai
+
+# Real 384-dim multilingual embeddings (falls back to hashing embedder):
+# sentence-transformers
+
+# OCR:
+# pytesseract
+# Pillow
+
+# Translation (falls back to offline dictionary):
+# deep-translator
+
+# Speech-to-text:
+# openai-whisper

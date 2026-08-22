@@ -1,0 +1,12 @@
+DEMO AADHAAR CARD (SAMPLE - NOT A REAL DOCUMENT - FOR TESTING ONLY)
+Government of India
+Unique Identification Authority of India
+
+Name: Demo User
+DOB: 01/01/1990
+Gender: Male
+Aadhaar Number: XXXX XXXX 4321
+Address: 12 Demo Lane, Sample Village, Demo District, Uttar Pradesh - 000001
+
+Note: This is a completely fake sample document used to demo the JanMitra AI
+OCR pipeline. All values are invented and contain no real personal data.

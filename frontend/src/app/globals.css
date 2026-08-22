@@ -1,0 +1,202 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   JanMitra AI — Design tokens (exact palette from UI/UX doc)
+   ============================================================ */
+:root {
+  /* black family (dark surfaces / text) */
+  --black-900: #161616;
+  --black-700: #232323;
+  --black-500: #2c2c2c;
+  --black-300: #363636;
+
+  /* white family (light surfaces) */
+  --white-0: #f6f6f6;
+  --white-100: #faf9f7;
+  --white-200: #f2f1ef;
+
+  /* red — destructive */
+  --red-300: #a52020;
+  --red-500: #8e0300;
+  --red-700: #76150c;
+  --red-900: #5a0e07;
+
+  /* blue — info / links */
+  --blue-300: #347aea;
+  --blue-500: #1c47c6;
+  --blue-700: #1e4ba3;
+  --blue-900: #041162;
+
+  /* green — PRIMARY brand */
+  --green-100: #beddb0;
+  --green-300: #7aa95d;
+  --green-600: #395b39;
+  --green-900: #273f27;
+
+  /* purple — AI / chat accents */
+  --purple-300: #b084f7;
+  --purple-500: #8347ed;
+  --purple-700: #6b31d9;
+  --purple-900: #582dca;
+
+  /* orange — accent CTA */
+  --orange-300: #ec8e39;
+  --orange-400: #e37830;
+  --orange-600: #cd5f29;
+  --orange-800: #b13f21;
+
+  /* pink — tags / highlights */
+  --pink-100: #f6cae5;
+  --pink-300: #f1abd6;
+  --pink-500: #e978c2;
+  --pink-700: #da3473;
+
+  /* light blue — secondary fills */
+  --lb-100: #b5cee5;
+  --lb-300: #9eb8d2;
+  --lb-500: #6d8cbe;
+
+  /* lime — success fills */
+  --lime-100: #c3cda0;
+  --lime-300: #b2c176;
+  --lime-600: #89994c;
+  --lime-900: #5c642a;
+
+  /* brown — footer / earthy */
+  --brown-100: #c4af93;
+  --brown-500: #83664b;
+  --brown-700: #5c4134;
+  --brown-900: #301e14;
+
+  /* grey — borders / muted */
+  --grey-100: #d4d5d9;
+  --grey-300: #b3b5ba;
+  --grey-500: #94969b;
+  --grey-700: #6b6e71;
+
+  /* yellow — warnings */
+  --yellow-100: #f5e06d;
+  --yellow-300: #f0cf47;
+  --yellow-400: #eabe41;
+  --yellow-500: #e5b23e;
+
+  /* semantic, theme-dependent tokens — LIGHT */
+  --color-bg: #faf9f7;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f2f1ef;
+  --color-border: #d4d5d9;
+  --color-border-strong: #b3b5ba;
+  --color-fg: #161616;
+  --color-fg-muted: #6b6e71;
+  --color-primary-fg: #faf9f7;
+  --color-input: #f2f1ef;
+}
+
+.dark {
+  --color-bg: #161616;
+  --color-surface: #232323;
+  --color-surface-alt: #2c2c2c;
+  --color-border: #363636;
+  --color-border-strong: #363636;
+  --color-fg: #f6f6f6;
+  --color-fg-muted: #9eb8d2;
+  --color-primary-fg: #f6f6f6;
+  --color-input: #2c2c2c;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  ::selection {
+    background-color: #beddb0;
+    color: #273f27;
+  }
+
+  /* visible focus ring everywhere (a11y) */
+  :focus-visible {
+    outline: 2px solid #7aa95d;
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #b3b5ba transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: #b3b5ba;
+    border-radius: 9999px;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* typing indicator dots */
+@keyframes typing-bounce {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+.typing-dot {
+  animation: typing-bounce 1.2s infinite ease-in-out;
+}
+.typing-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.typing-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+/* pulsing mic ring */
+@keyframes mic-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(236, 142, 57, 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 14px rgba(236, 142, 57, 0);
+  }
+}
+.mic-pulse {
+  animation: mic-pulse 1.4s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

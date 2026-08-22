@@ -1,0 +1,18 @@
+# JanMitra AI backend — core dependencies (Python 3.12)
+fastapi
+uvicorn[standard]
+sqlalchemy
+pydantic
+pydantic-settings
+PyJWT
+bcrypt
+python-multipart
+httpx
+
+# Testing
+pytest
+
+# --- Optional (production) -------------------------------------------------
+# psycopg[binary]      # PostgreSQL driver (set DATABASE_URL=postgresql+psycopg://...)
+# redis                # shared rate limiting / caching
+# prometheus-client    # exposes GET /metrics when installed

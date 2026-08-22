@@ -1,0 +1,14 @@
+DEMO LAND RECORD - JAMABANDI EXTRACT (SAMPLE - NOT A REAL DOCUMENT - FOR TESTING ONLY)
+Revenue Department, Demo State
+
+Khasra No: 123/456
+Khatauni No: 789
+Owner: Demo User
+Area: 2.5 Hectare
+Village: Sample Village
+Tehsil: Demo Tehsil
+District: Demo District
+Record Date: 01/04/2026
+
+Note: This is a completely fake sample document used to demo the JanMitra AI
+OCR pipeline. All plot numbers and names are invented.

@@ -1,0 +1,71 @@
+# JanMitra AI — full stack (frontend + backend + PostgreSQL/pgvector + Redis)
+# Usage: docker compose up --build
+# Frontend:  http://localhost:3000
+# Backend:   http://localhost:8000  (docs at /docs)
+# Demo logins (after `docker compose exec backend python scripts/seed.py`):
+#   demo@janmitra.ai / Demo@123   (citizen)
+#   admin@janmitra.ai / Admin@123 (admin)
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: janmitra
+      POSTGRES_PASSWORD: janmitra
+      POSTGRES_DB: janmitra
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U janmitra"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+    environment:
+      DATABASE_URL: postgresql+psycopg://janmitra:janmitra@db:5432/janmitra
+      SECRET_KEY: change-me-in-production
+      FRONTEND_URL: http://localhost:3000
+      RAG_EMBEDDER: hashing
+      REDIS_URL: redis://redis:6379/0
+      # GEMINI_API_KEY: ...   # uncomment to enable real LLM answers (see ai-engine/README.md)
+    ports:
+      - "8000:8000"
+    volumes:
+      - uploads:/app/backend/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: ../docker/frontend.Dockerfile
+      args:
+        # URL the browser uses to reach the backend
+        NEXT_PUBLIC_API_URL: http://localhost:8000/api/v1
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
+  uploads:
